@@ -1,0 +1,16 @@
+# Flutter-related
+**/Flutter/ephemeral/
+**/Flutter/Flutter-Debug.xcconfig
+**/Flutter/Flutter-Release.xcconfig
+**/Flutter/GeneratedPluginRegistrant.swift
+**/Pods/
+
+# Xcode-related
+**/dgph
+**/xcuserdata/
+
+# Xcode workspace (auto-generated)
+Runner.xcworkspace/
+
+# Xcode project internal workspace (auto-generated)
+Runner.xcodeproj/project.xcworkspace/
