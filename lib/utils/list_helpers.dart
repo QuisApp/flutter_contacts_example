@@ -41,7 +41,7 @@ List<Contact> filterContacts(
 ) {
   var filtered = contacts;
   if (Platform.isAndroid && favoritesOnly) {
-    filtered = filtered.where((c) => c.isFavorite == true).toList();
+    filtered = filtered.where((c) => c.android?.isFavorite == true).toList();
   }
   if (query.isEmpty) return filtered;
   List<ContactSearchResult> results;
@@ -73,7 +73,7 @@ List<ContactSearchResult>? getSearchResults(
   if (query.isEmpty) return null;
   var filtered = contacts;
   if (Platform.isAndroid && favoritesOnly) {
-    filtered = filtered.where((c) => c.isFavorite == true).toList();
+    filtered = filtered.where((c) => c.android?.isFavorite == true).toList();
   }
   switch (mode) {
     case 'everything':

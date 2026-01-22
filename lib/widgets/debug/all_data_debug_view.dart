@@ -4,7 +4,6 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_contacts/flutter_contacts.dart';
-import 'package:flutter_contacts/models/contact/contact_properties.dart';
 import '../../utils/android_data_decoder.dart';
 import '../../utils/ui_helpers.dart';
 
@@ -135,7 +134,7 @@ class _AllDataDebugViewState extends State<AllDataDebugView>
   }
 
   Widget _buildDatabaseDataTab() {
-    if (_contact.debugData == null) {
+    if (_contact.android?.debugData == null) {
       return const Center(
         child: Padding(
           padding: EdgeInsets.all(16),
@@ -148,7 +147,7 @@ class _AllDataDebugViewState extends State<AllDataDebugView>
       );
     }
 
-    final decodedDebugData = _decodeDebugData(_contact.debugData!);
+    final decodedDebugData = _decodeDebugData(_contact.android!.debugData!);
     final ellidedDebugData = _ellideLongValues(decodedDebugData);
     final jsonString = _formatJson(ellidedDebugData);
 

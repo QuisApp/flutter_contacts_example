@@ -211,10 +211,7 @@ class _ContactPrefillBottomSheetState extends State<ContactPrefillBottomSheet> {
       events: _contact.events,
       relations: _contact.relations,
       notes: notes,
-      isFavorite: _contact.isFavorite,
-      customRingtone: _contact.customRingtone,
-      sendToVoicemail: _contact.sendToVoicemail,
-      debugData: _contact.debugData,
+      android: _contact.android,
       metadata: _contact.metadata,
     );
   }

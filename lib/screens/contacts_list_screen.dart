@@ -4,7 +4,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:flutter_contacts/flutter_contacts.dart';
-import 'package:flutter_contacts/models/contact/contact_properties.dart';
 import 'contact_details_screen.dart';
 import 'edit_contact_screen.dart';
 import 'bulk_operations_screen.dart';

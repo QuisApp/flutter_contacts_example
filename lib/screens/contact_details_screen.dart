@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_contacts/flutter_contacts.dart';
-import 'package:flutter_contacts/models/contact/contact_properties.dart';
 import '../widgets/contact_details/contact_detail_sections.dart';
 import '../widgets/contact_details/contact_detail_section_card.dart';
 import '../widgets/contact_details/contact_detail_app_bar.dart';
@@ -204,7 +203,8 @@ class _ContactDetailsScreenState extends State<ContactDetailsScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  if (_contact.isFavorite == true && Platform.isAndroid)
+                  if (_contact.android?.isFavorite == true &&
+                      Platform.isAndroid)
                     buildFavoriteSection(),
                   if (_hasNameFields()) buildNameSection(_contact),
                   if (_contact.phones.isNotEmpty)
@@ -231,13 +231,18 @@ class _ContactDetailsScreenState extends State<ContactDetailsScreen> {
                   if (_contact.notes.isNotEmpty) buildNotesSection(_contact),
                   if (!_loadingGroups && _groups.isNotEmpty)
                     buildGroupsSection(_groups, _loadingGroups),
-                  if (_contact.sendToVoicemail == true && Platform.isAndroid)
+                  if (_contact.android?.sendToVoicemail == true &&
+                      Platform.isAndroid)
                     buildVoicemailSection(),
-                  if (_contact.customRingtone != null) _ringtoneSection(),
+                  if (_contact.android?.customRingtone != null)
+                    _ringtoneSection(),
                   if (_contact.metadata?.accounts.isNotEmpty == true)
                     buildAccountsSection(_contact),
-                  if (_contact.lastUpdatedTimestamp != null)
+                  if (_contact.android?.lastUpdatedTimestamp != null)
                     buildLastUpdatedSection(_contact),
+                  if (Platform.isAndroid &&
+                      _contact.android?.identifiers?.isNotEmpty == true)
+                    buildIdentifiersSection(_contact),
                 ],
               ),
             ),
@@ -299,7 +304,8 @@ class _ContactDetailsScreenState extends State<ContactDetailsScreen> {
   Widget _ringtoneSection() => ContactDetailSectionCard(
     title: 'Custom Ringtone',
     children: [
-      if (Platform.isAndroid) _RingtoneRow(uri: _contact.customRingtone!),
+      if (Platform.isAndroid)
+        _RingtoneRow(uri: _contact.android!.customRingtone!),
     ],
   );
 }
