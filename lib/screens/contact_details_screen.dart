@@ -236,7 +236,7 @@ class _ContactDetailsScreenState extends State<ContactDetailsScreen> {
                   if (_contact.customRingtone != null) _ringtoneSection(),
                   if (_contact.metadata?.accounts.isNotEmpty == true)
                     buildAccountsSection(_contact),
-                  if (_contact.metadata?.lastUpdatedTimestamp != null)
+                  if (_contact.lastUpdatedTimestamp != null)
                     buildLastUpdatedSection(_contact),
                 ],
               ),

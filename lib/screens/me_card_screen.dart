@@ -201,7 +201,7 @@ class _MeCardScreenState extends State<MeCardScreen> {
                   if (contact.notes.isNotEmpty) buildNotesSection(contact),
                   if (contact.metadata?.accounts.isNotEmpty == true)
                     buildAccountsSection(contact),
-                  if (contact.metadata?.lastUpdatedTimestamp != null)
+                  if (contact.lastUpdatedTimestamp != null)
                     buildLastUpdatedSection(contact),
                   // Debug section for Android
                   if (Platform.isAndroid && contact.debugData != null)

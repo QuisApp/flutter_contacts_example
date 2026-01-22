@@ -473,8 +473,9 @@ Widget buildAccountsSection(Contact contact) {
 }
 
 Widget buildLastUpdatedSection(Contact contact) {
-  final timestamp = contact.metadata!.lastUpdatedTimestamp!;
-  final date = DateTime.fromMillisecondsSinceEpoch(timestamp);
+  final date = DateTime.fromMillisecondsSinceEpoch(
+    contact.lastUpdatedTimestamp!,
+  );
   final now = DateTime.now();
   final today = DateTime(now.year, now.month, now.day);
   final dateOnly = DateTime(date.year, date.month, date.day);
