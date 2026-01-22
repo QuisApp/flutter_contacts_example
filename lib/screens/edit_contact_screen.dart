@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_contacts/flutter_contacts.dart';
-import 'package:flutter_contacts/models/contact/contact_properties.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import '../utils/image_utils.dart';
@@ -82,9 +81,7 @@ class _EditContactScreenState extends State<EditContactScreen> {
         relations: List.from(widget.contact!.relations),
         notes: List.from(widget.contact!.notes),
         photo: widget.contact!.photo,
-        isFavorite: widget.contact!.isFavorite,
-        customRingtone: widget.contact!.customRingtone,
-        sendToVoicemail: widget.contact!.sendToVoicemail,
+        android: widget.contact!.android,
         metadata: widget.contact!.metadata,
       );
       _loadData();
@@ -208,11 +205,11 @@ class _EditContactScreenState extends State<EditContactScreen> {
       _photoData = _contact.photo!.fullSize;
       _displayPhoto = _contact.photo!.fullSize;
     }
-    _favorite = _contact.isFavorite ?? false;
-    _voicemail = _contact.sendToVoicemail ?? false;
-    _ringtoneController.text = _contact.customRingtone ?? '';
-    if (_contact.customRingtone != null) {
-      _loadRingtoneTitle(_contact.customRingtone!);
+    _favorite = _contact.android?.isFavorite ?? false;
+    _voicemail = _contact.android?.sendToVoicemail ?? false;
+    _ringtoneController.text = _contact.android?.customRingtone ?? '';
+    if (_contact.android?.customRingtone != null) {
+      _loadRingtoneTitle(_contact.android!.customRingtone!);
     }
     if (!_isNew) {
       if (ContactFormHelpers.shouldExpandNameSection(_nameControllers)) {
@@ -482,16 +479,24 @@ class _EditContactScreenState extends State<EditContactScreen> {
               : <Note>[]);
     final photo = ContactFormHelpers.buildPhotoFromData(_photoData);
 
+    final androidData = Platform.isAndroid
+        ? AndroidData(
+            isFavorite: _favorite,
+            sendToVoicemail: _voicemail,
+            customRingtone: _ringtoneController.text.isEmpty
+                ? null
+                : _ringtoneController.text,
+            lastUpdatedTimestamp: _contact.android?.lastUpdatedTimestamp,
+            identifiers: _contact.android?.identifiers,
+            debugData: _contact.android?.debugData,
+          )
+        : _contact.android;
     _contact = _contact.copyWith(
       name: name,
       organizations: orgs,
       notes: notes,
       photo: photo,
-      isFavorite: _favorite,
-      sendToVoicemail: _voicemail,
-      customRingtone: _ringtoneController.text.isEmpty
-          ? null
-          : _ringtoneController.text,
+      android: androidData,
     );
     _saveToDevice();
   }
@@ -562,6 +567,16 @@ class _EditContactScreenState extends State<EditContactScreen> {
           properties: ContactProperties.all,
         );
         if (full == null) throw Exception('Contact not found');
+        final androidData = Platform.isAndroid && _contact.android != null
+            ? AndroidData(
+                isFavorite: _contact.android!.isFavorite,
+                sendToVoicemail: _contact.android!.sendToVoicemail,
+                customRingtone: _contact.android!.customRingtone,
+                lastUpdatedTimestamp: full.android?.lastUpdatedTimestamp,
+                identifiers: full.android?.identifiers,
+                debugData: full.android?.debugData,
+              )
+            : full.android;
         final updatedContact = full.copyWith(
           name: _contact.name,
           phones: _contact.phones,
@@ -575,9 +590,7 @@ class _EditContactScreenState extends State<EditContactScreen> {
           notes: _contact.notes,
           clearPhoto: _contact.photo == null,
           photo: _contact.photo,
-          isFavorite: _contact.isFavorite,
-          sendToVoicemail: _contact.sendToVoicemail,
-          customRingtone: _contact.customRingtone,
+          android: androidData,
         );
         await FlutterContacts.update(updatedContact);
       }

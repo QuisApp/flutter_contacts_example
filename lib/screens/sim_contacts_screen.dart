@@ -1,7 +1,6 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_contacts/flutter_contacts.dart';
-import 'package:flutter_contacts/models/contact/contact_properties.dart';
 import '../utils/ui_helpers.dart';
 import 'contact_details_screen.dart';
 

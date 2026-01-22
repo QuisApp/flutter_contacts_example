@@ -473,8 +473,9 @@ Widget buildAccountsSection(Contact contact) {
 }
 
 Widget buildLastUpdatedSection(Contact contact) {
-  final timestamp = contact.metadata!.lastUpdatedTimestamp!;
-  final date = DateTime.fromMillisecondsSinceEpoch(timestamp);
+  final date = DateTime.fromMillisecondsSinceEpoch(
+    contact.android!.lastUpdatedTimestamp!,
+  );
   final now = DateTime.now();
   final today = DateTime(now.year, now.month, now.day);
   final dateOnly = DateTime(date.year, date.month, date.day);
@@ -523,4 +524,105 @@ Widget buildGroupsSection(List<Group> groups, bool loading) {
       );
     }).toList(),
   );
+}
+
+Widget buildIdentifiersSection(Contact contact) {
+  final identifiers = contact.android?.identifiers;
+  if (identifiers == null || !identifiers.isNotEmpty) {
+    return const SizedBox.shrink();
+  }
+
+  final children = <Widget>[];
+
+  // Lookup Key
+  if (identifiers.lookupKey != null) {
+    children.add(
+      ContactDetailRow(
+        label: 'Lookup Key',
+        value: identifiers.lookupKey!,
+        icon: Icons.vpn_key,
+        valueStyle: TextStyle(fontSize: 14, color: Colors.grey.shade300),
+      ),
+    );
+  }
+
+  // Raw Contacts
+  if (identifiers.rawContacts.isNotEmpty) {
+    children.add(
+      Padding(
+        padding: const EdgeInsets.only(top: 8, bottom: 4),
+        child: Text(
+          'Raw Contacts',
+          style: TextStyle(
+            fontSize: 14,
+            color: Colors.grey.shade500,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ),
+    );
+
+    for (var i = 0; i < identifiers.rawContacts.length; i++) {
+      final rawContact = identifiers.rawContacts[i];
+      final isLast = i == identifiers.rawContacts.length - 1;
+
+      children.add(
+        Container(
+          margin: EdgeInsets.only(bottom: isLast ? 0 : 12),
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: Colors.grey.shade800.withValues(alpha: 0.3),
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(
+              color: Colors.grey.shade700.withValues(alpha: 0.5),
+              width: 1,
+            ),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (rawContact.rawContactId != null)
+                ContactDetailRow(
+                  label: 'Raw Contact ID',
+                  value: rawContact.rawContactId!,
+                  icon: Icons.tag,
+                  valueStyle: TextStyle(
+                    fontSize: 14,
+                    color: Colors.grey.shade300,
+                  ),
+                ),
+              if (rawContact.sourceId != null) ...[
+                if (rawContact.rawContactId != null) const SizedBox(height: 8),
+                ContactDetailRow(
+                  label: 'Source ID',
+                  value: rawContact.sourceId!,
+                  icon: Icons.link,
+                  valueStyle: TextStyle(
+                    fontSize: 14,
+                    color: Colors.grey.shade300,
+                  ),
+                ),
+              ],
+              if (rawContact.account != null) ...[
+                if (rawContact.rawContactId != null ||
+                    rawContact.sourceId != null)
+                  const SizedBox(height: 8),
+                ContactDetailRow(
+                  label: rawContact.account!.type.toUpperCase(),
+                  value: rawContact.account!.name,
+                  icon: Icons.account_circle,
+                  valueStyle: TextStyle(
+                    fontSize: 14,
+                    color: Colors.grey.shade300,
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+      );
+    }
+  }
+
+  return ContactDetailSectionCard(title: 'Identifiers', children: children);
 }

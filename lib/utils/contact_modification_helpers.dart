@@ -1,4 +1,5 @@
 import 'package:flutter_contacts/models/contact/contact.dart';
+import 'package:flutter_contacts/models/android/android_data.dart';
 import 'package:flutter_contacts/models/properties/phone.dart';
 import 'package:flutter_contacts/models/properties/email.dart';
 import 'package:flutter_contacts/models/properties/address.dart';
@@ -263,17 +264,41 @@ class ContactModifiers {
 
   /// Sets the contact as favorite.
   static Contact setFavorite(Contact contact, bool isFavorite) {
-    return contact.copyWith(isFavorite: isFavorite);
+    final androidData = AndroidData(
+      isFavorite: isFavorite,
+      customRingtone: contact.android?.customRingtone,
+      sendToVoicemail: contact.android?.sendToVoicemail,
+      lastUpdatedTimestamp: contact.android?.lastUpdatedTimestamp,
+      identifiers: contact.android?.identifiers,
+      debugData: contact.android?.debugData,
+    );
+    return contact.copyWith(android: androidData);
   }
 
   /// Sets the contact's custom ringtone.
   static Contact setCustomRingtone(Contact contact, String? ringtoneUri) {
-    return contact.copyWith(customRingtone: ringtoneUri);
+    final androidData = AndroidData(
+      isFavorite: contact.android?.isFavorite,
+      customRingtone: ringtoneUri,
+      sendToVoicemail: contact.android?.sendToVoicemail,
+      lastUpdatedTimestamp: contact.android?.lastUpdatedTimestamp,
+      identifiers: contact.android?.identifiers,
+      debugData: contact.android?.debugData,
+    );
+    return contact.copyWith(android: androidData);
   }
 
   /// Sets whether to send contact to voicemail.
   static Contact setSendToVoicemail(Contact contact, bool sendToVoicemail) {
-    return contact.copyWith(sendToVoicemail: sendToVoicemail);
+    final androidData = AndroidData(
+      isFavorite: contact.android?.isFavorite,
+      customRingtone: contact.android?.customRingtone,
+      sendToVoicemail: sendToVoicemail,
+      lastUpdatedTimestamp: contact.android?.lastUpdatedTimestamp,
+      identifiers: contact.android?.identifiers,
+      debugData: contact.android?.debugData,
+    );
+    return contact.copyWith(android: androidData);
   }
 
   /// Adds a note to the contact.

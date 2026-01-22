@@ -201,10 +201,10 @@ class _MeCardScreenState extends State<MeCardScreen> {
                   if (contact.notes.isNotEmpty) buildNotesSection(contact),
                   if (contact.metadata?.accounts.isNotEmpty == true)
                     buildAccountsSection(contact),
-                  if (contact.metadata?.lastUpdatedTimestamp != null)
+                  if (contact.android?.lastUpdatedTimestamp != null)
                     buildLastUpdatedSection(contact),
                   // Debug section for Android
-                  if (Platform.isAndroid && contact.debugData != null)
+                  if (Platform.isAndroid && contact.android?.debugData != null)
                     _buildDebugSection(contact),
                 ],
               ),
@@ -245,8 +245,8 @@ class _MeCardScreenState extends State<MeCardScreen> {
             children: [
               _buildDebugRow('ID', contact.id ?? 'null'),
               _buildDebugRow('Display Name', contact.displayName ?? 'null'),
-              if (contact.debugData != null)
-                ...contact.debugData!.entries.map(
+              if (contact.android?.debugData != null)
+                ...contact.android!.debugData!.entries.map(
                   (e) => _buildDebugRow(
                     e.key,
                     e.value?.toString() ?? 'null',

@@ -153,10 +153,10 @@ packages:
   flutter_contacts:
     dependency: "direct main"
     description:
-      path: ".."
+      path: "../flutter_contacts"
       relative: true
     source: path
-    version: "0.0.1"
+    version: "2.0.0-beta.1"
   flutter_lints:
     dependency: "direct dev"
     description:
